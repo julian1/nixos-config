@@ -36,6 +36,12 @@
     ];
 
 
+  # default on install is 6.18.63
+
+  # forces nvidia recompile - which then fails.
+  # 7.3.5
+  # after run $ nix-channel update
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   #########################
 
@@ -54,6 +60,17 @@
   boot.loader.systemd-boot.memtest86.enable = true;
 
 
+  services.asusd = {
+    # note. must create /etc/asusd manually
+    enable = true;
+    # enableUserService = true; # Enables user-level service (e.g., ROG Control Center / user LED modes)
+    # enableUserService = true;
+  };
+
+
+
+
+
 
   # Set your time zone.
   # time.timeZone = "Europe/Amsterdam";
@@ -62,6 +79,10 @@
 
 
 
+
+
+
+  # hardware.enableRedistributableFirmware = true;  # // be201
 
   networking = {
 
@@ -88,6 +109,15 @@
     # get warning if not configured,  https://nixos.org/manual/nixos/stable/options.html
     # JA apr 2024
     wireless.interfaces = [ "wlan0" ] ;
+
+    # interfaces.wlan0.useDHCP = true;
+
+
+    supplicant."wlan0" = {
+      configFile.path = "/etc/wpa_supplicant.conf";
+      # Optional: allow wpa_supplicant to write changes back to the file
+      configFile.writable = false;
+    };
 
 
 
@@ -212,15 +242,35 @@
       ];
 
 
-  # dec . 2025.
-  # https://nixos.wiki/wiki/AMD_GPU
-  boot.initrd.kernelModules = [ "amdgpu" ];
-  # services.xserver.enable = true;  defined earlier
-  services.xserver.videoDrivers = [ "amdgpu" ];
+#  # dec . 2025.
+#  # https://nixos.wiki/wiki/AMD_GPU
+#  boot.initrd.kernelModules = [ "amdgpu" ];
+#  # services.xserver.enable = true;  defined earlier
+#  services.xserver.videoDrivers = [ "amdgpu" ];
 
 
+  ###########################
 
+  hardware.graphics.enable  = true;
+  services.xserver.videoDrivers = [
+    "modesetting"
+    "nvidia"
+  ];
+  hardware.nvidia.open = false;
 
+  ## use lspci -D -d ::03xx
+  hardware.nvidia.prime = {
+
+    # required. to force compile against kernel.
+    offload.enable = true;
+
+    intelBusId  = "PCI:0@0:2:0";
+    nvidiaBusId = "PCI:1@0:0:0";
+
+    offload.enableOffloadCmd = true;
+  };
+
+  ###########################
 
   # https://discourse.nixos.org/t/alert-sound-randomly-played-after-24-05-upgrade/46367
   # cat /etc/pipewire/pipewire.conf.d/99-silent-bell.conf.conf
@@ -247,19 +297,20 @@
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
 
   environment.systemPackages = with pkgs;
-    let
-      nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
-        export __NV_PRIME_RENDER_OFFLOAD=1
-        export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
-        export __GLX_VENDOR_LIBRARY_NAME=nvidia
-        export __VK_LAYER_NV_optimus=NVIDIA_only
-        exec -a "$0" "$@"
-      '';
-
-      # can store.../ xtrlock-pam be referenced before use?
-      #xtrlock = pkgs.writeShellScriptBin "xtrlock" "exec -a $0 ${xtrlock-pam}/bin/xtrlock-pam $@";
-    in
-  [
+# use enableOffloadCmd = true instead
+#    let
+#      nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
+#        export __NV_PRIME_RENDER_OFFLOAD=1
+#        export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+#        export __GLX_VENDOR_LIBRARY_NAME=nvidia
+#        export __VK_LAYER_NV_optimus=NVIDIA_only
+#        exec -a "$0" "$@"
+#     '';
+#
+#      # can store.../ xtrlock-pam be referenced before use?
+#      #xtrlock = pkgs.writeShellScriptBin "xtrlock" "exec -a $0 ${xtrlock-pam}/bin/xtrlock-pam $@";
+#    in
+ [
      wpa_supplicant
      # dhclient
      dhcpcd   # dhcpclient. should be installed by default.
@@ -268,17 +319,19 @@
      git
      file
      tree
+    pciutils  #  for getting bus id. for video cards
 
       #####
-     xorg.xev      # for keyboard keycodes
-     xorg.xmodmap  # to experiment with remapping
-     xorg.xhost    # change persmissions, to permit other sessions
+     xev      # for keyboard keycodes
+     xmodmap  # to experiment with remapping
+     xhost    # change persmissions, to permit other sessions
      # xrdb is installed by default
 
      # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
      xclip
-     glxinfo
-     nvidia-offload
+     # glxinfo
+     mesa-demos  # rename for 26.05
+     # nvidia-offload
 
 
     ###############################
@@ -295,6 +348,14 @@
     zip  unzip
     # wget use curl instead
     #
+
+
+    #######################
+    # wirelesstools   # iwlist  does not work. with wifi card
+    iw              # modern variant does.
+    firefox
+
+    git-crypt         # config-stuff3
 
   ];
 
