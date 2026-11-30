@@ -865,7 +865,7 @@ n
      tree
 
       #####
-     xorg.xev      # for keyboard keycodes
+     xev      # for keyboard keycodes.   see also 'showkey' command.
      xorg.xmodmap  # to experiment with remapping
      xorg.xhost    # change persmissions, to permit other sessions
      # xrdb is installed by default

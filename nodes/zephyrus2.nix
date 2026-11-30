@@ -322,7 +322,7 @@
     pciutils  #  for getting bus id. for video cards
 
       #####
-     xev      # for keyboard keycodes
+     xev      # for keyboard keycodes.   see also 'showkey' command.
      xmodmap  # to experiment with remapping
      xhost    # change persmissions, to permit other sessions
      # xrdb is installed by default
