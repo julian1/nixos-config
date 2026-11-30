@@ -258,23 +258,25 @@
   hardware.graphics.enable  = true;
 
   services.xserver.videoDrivers = [
+    #  No - for open-source drivers on NixOS you generally do not need
+    # to add "modesetting" to services.xserver.VideoDrivers
+    # inseta set hardware.nividia.modesetting.enable = true
     "nvidia"
   ];
 
 
-  hardware.nvidia = { 
+  hardware.nvidia = {
 
     modesetting.enable = true;
 
     open = true ;
 
     powerManagement.enable = true;    # in order to detect EDID.  see dmesg log
-
     # powerManagement.finegrained = false;
 
     nvidiaSettings = true;
 
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     ## use lspci -D -d ::03xx
     prime = {
