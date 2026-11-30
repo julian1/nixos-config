@@ -17,7 +17,10 @@
         #inherit sha256;
 
       };
+
+
     in
+
 
 
 {
@@ -34,6 +37,8 @@
       #/ROOt/nixos-config/waveforms-flake/pkgs/adept2-runtime/default.nix
 
     ];
+
+
 
 
   # default on install is 6.18.63
@@ -252,6 +257,7 @@
   #                          NVRM: installed in this system requires use of the NVIDIA open kernel modules.
 
   # for unrar but doesn't seem to work.
+  # also for closed-source video drivers.
   nixpkgs.config.allowUnfree = true;
 
 
@@ -351,28 +357,28 @@
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
 
   environment.systemPackages = with pkgs;
- [
-     wpa_supplicant
-     # dhclient
-     dhcpcd   # dhcpclient. should be installed by default.
-     screen
-     vim
-     git
-      git-crypt         # config-stuff3
-     file
-     tree
-      pciutils  #  for getting bus id. for video cards
+  [
+    wpa_supplicant
+    # dhclient
+    dhcpcd   # dhcpclient. should be installed by default.
+    screen
+    vim
+    git
+    git-crypt         # config-stuff3
+    file
+    tree
+    pciutils  #  for getting bus id. for video cards
 
-      #####
-     xev      # for keyboard keycodes.   see also 'showkey' command.
-     xmodmap  # to experiment with remapping
-     xhost    # change xorg persmissions, to permit other sessions
-     xrdb     # installed by default
+    #####
+    xev       # for xorg. keyboard keycodes.  USE showkey   instead. is cli/terminal
+    xmodmap   # to experiment with remapping
+    xhost     # change xorg persmissions, to permit other sessions
+    xrdb      # installed by default
 
-     # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
-     xclip
+    # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
+    xclip
 
-     mesa-demos  # rename for 26.05.  has glxgears glxinfo  etc.
+    mesa-demos  # rename for 26.05.  has glxgears glxinfo  etc.
 
 
     ###############################
