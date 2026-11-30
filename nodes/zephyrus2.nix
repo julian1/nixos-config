@@ -19,6 +19,12 @@
       };
 
 
+      # change file to resources
+      ppdFile = builtins.readFile "/root/nixos-config/nodes/BRHL16_2_GPL.ppd";
+
+      ### hmmm....
+      wavFile = builtins.readFile "/root/nixos-config/resources/test.wav";
+
     in
 
 
@@ -352,6 +358,21 @@
   };
 
 
+#
+#
+#  # ok  this works from toplevel nix file
+#  environment.etc."low-battery-check.conf" =  {
+#
+#     # mode = "0644";
+#    text = ''
+#
+#      # looping version. without systemd timer which is too chatty in the logs
+#
+#      beep() {
+#
+#    '';
+#  };
+
 
   # neat
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
@@ -444,7 +465,8 @@
 
   # driver
   services.printing.drivers = [
-      (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" (builtins.readFile "/root/nixos-config/nodes/BRHL16_2_GPL.ppd" ))
+      # (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" ppdFile (builtins.readFile "/root/nixos-config/nodes/BRHL16_2_GPL.ppd" ))
+      (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" "${ppdFile}" )
 
   ];
 
