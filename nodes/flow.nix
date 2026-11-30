@@ -841,18 +841,19 @@ n
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
 
   environment.systemPackages = with pkgs;
-    let
-      nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
-        export __NV_PRIME_RENDER_OFFLOAD=1
-        export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
-        export __GLX_VENDOR_LIBRARY_NAME=nvidia
-        export __VK_LAYER_NV_optimus=NVIDIA_only
-        exec -a "$0" "$@"
-      '';
-
-      # can store.../ xtrlock-pam be referenced before use?
-      #xtrlock = pkgs.writeShellScriptBin "xtrlock" "exec -a $0 ${xtrlock-pam}/bin/xtrlock-pam $@";
-    in
+# nixos now has specific config option to generate nvidia-offload script
+#    let
+#      nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
+#        export __NV_PRIME_RENDER_OFFLOAD=1
+#        export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+#        export __GLX_VENDOR_LIBRARY_NAME=nvidia
+#        export __VK_LAYER_NV_optimus=NVIDIA_only
+#        exec -a "$0" "$@"
+#      '';
+#
+#      # can store.../ xtrlock-pam be referenced before use?
+#      #xtrlock = pkgs.writeShellScriptBin "xtrlock" "exec -a $0 ${xtrlock-pam}/bin/xtrlock-pam $@";
+#    in
   [
      wpa_supplicant
      # dhclient
@@ -872,7 +873,7 @@ n
      # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
      xclip
      glxinfo
-     nvidia-offload
+     # nvidia-offload  # not on amd machines!
 
 
     ###############################
