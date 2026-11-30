@@ -260,7 +260,7 @@
   services.xserver.videoDrivers = [
     #  No - for open-source drivers on NixOS you generally do not need
     # to add "modesetting" to services.xserver.VideoDrivers
-    # inseta set hardware.nividia.modesetting.enable = true
+    # instead set hardware.nividia.modesetting.enable = true
     "nvidia"
   ];
 
@@ -358,21 +358,21 @@
      screen
      vim
      git
+      git-crypt         # config-stuff3
      file
      tree
-    pciutils  #  for getting bus id. for video cards
+      pciutils  #  for getting bus id. for video cards
 
       #####
      xev      # for keyboard keycodes.   see also 'showkey' command.
      xmodmap  # to experiment with remapping
-     xhost    # change persmissions, to permit other sessions
-     # xrdb is installed by default
+     xhost    # change xorg persmissions, to permit other sessions
+     xrdb     # installed by default
 
      # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
      xclip
-     # glxinfo
+
      mesa-demos  # rename for 26.05.  has glxgears glxinfo  etc.
-     # nvidia-offload   # nixos now generates.
 
 
     ###############################
@@ -392,15 +392,21 @@
 
 
     #######################
-    # wirelesstools   # iwlist  does not work. with current intel wifi card
-    iw              # modern variant does.
+    # wirelesstools   # iwlist  no longer works with current intel wifi card
+    iw                # modern variant does.
     firefox
 
-    git-crypt         # config-stuff3
     ###########################
 
     anki
 
+    #####################
+    feh
+    scrot         # works with xmonad.hs screen binding
+    imagemagick   # convert
+    pinta
+
+    ######
   ];
 
 

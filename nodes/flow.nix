@@ -911,7 +911,7 @@ n
     feh
     # trezord
     trezor-suite
-    scrot
+    scrot         # works with xmonad.hs screen binding
 
 
     ###############
