@@ -318,6 +318,35 @@
   services.libinput.enable = true;
 
 
+
+  # remap copilot key
+  # use this to identify combination,
+  # nix-shell -p keyd --run "sudo keyd monitor"
+  #
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      leftshift down
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      leftmeta down
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      f23 down
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      f23 up
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      leftshift up
+  #ITE Tech. Inc. ITE Device(8910) 0b05:19b6:72b0430b      leftmeta up
+  services.keyd = {
+    enable = true;
+    keyboards = {
+      default = {
+        ids = [ "0b05:19b6:72b0430b" ];
+        settings = {
+          main = {
+            # Example: remap to Super/Meta, Right Ctrl, or F13
+            #"leftshift+leftmeta+f23" = "layer(meta)";
+            "leftshift+leftmeta+f23" = "rightcontrol";
+          };
+        };
+      };
+    };
+  };
+
+
+
   # neat
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
 
