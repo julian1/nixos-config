@@ -230,9 +230,6 @@
 
 
 
-  # for unrar but doesn't seem to work.
-  nixpkgs.config.allowUnfree = true;
-
 
 
   # something needs old python
@@ -251,12 +248,21 @@
 
   ###########################
 
+  # [Mon Nov 30 17:03:31 2026] NVRM: The NVIDIA GPU 0000:01:00.0 (PCI ID: 10de:2d58)
+  #                          NVRM: installed in this system requires use of the NVIDIA open kernel modules.
+
+  # for unrar but doesn't seem to work.
+  nixpkgs.config.allowUnfree = true;
+
+  hardware.nvidia.open = false;
+
   hardware.graphics.enable  = true;
+
   services.xserver.videoDrivers = [
     "modesetting"
     "nvidia"
   ];
-  hardware.nvidia.open = false;
+
 
   ## use lspci -D -d ::03xx
   hardware.nvidia.prime = {
@@ -267,6 +273,9 @@
     intelBusId  = "PCI:0@0:2:0";
     nvidiaBusId = "PCI:1@0:0:0";
 
+    # nvidiaBusId = "PCI:1:0:0";
+
+    # create nvidia offload script
     offload.enableOffloadCmd = true;
   };
 
@@ -297,19 +306,6 @@
   # environment.shellAliases = { xtrlock = "xtrlock-pam"; };
 
   environment.systemPackages = with pkgs;
-# use enableOffloadCmd = true instead
-#    let
-#      nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
-#        export __NV_PRIME_RENDER_OFFLOAD=1
-#        export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
-#        export __GLX_VENDOR_LIBRARY_NAME=nvidia
-#        export __VK_LAYER_NV_optimus=NVIDIA_only
-#        exec -a "$0" "$@"
-#     '';
-#
-#      # can store.../ xtrlock-pam be referenced before use?
-#      #xtrlock = pkgs.writeShellScriptBin "xtrlock" "exec -a $0 ${xtrlock-pam}/bin/xtrlock-pam $@";
-#    in
  [
      wpa_supplicant
      # dhclient
@@ -330,8 +326,8 @@
      # xclip for clipboard image, copying into a shell - seems to be default included in 2024.
      xclip
      # glxinfo
-     mesa-demos  # rename for 26.05
-     # nvidia-offload
+     mesa-demos  # rename for 26.05.  has glxgears glxinfo  etc.
+     # nvidia-offload   # nixos now generates.
 
 
     ###############################
@@ -351,11 +347,14 @@
 
 
     #######################
-    # wirelesstools   # iwlist  does not work. with wifi card
+    # wirelesstools   # iwlist  does not work. with current intel wifi card
     iw              # modern variant does.
     firefox
 
     git-crypt         # config-stuff3
+    ###########################
+
+    anki
 
   ];
 
