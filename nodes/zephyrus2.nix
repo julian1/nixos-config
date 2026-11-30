@@ -254,29 +254,43 @@
   # for unrar but doesn't seem to work.
   nixpkgs.config.allowUnfree = true;
 
-  hardware.nvidia.open = false;
 
   hardware.graphics.enable  = true;
 
   services.xserver.videoDrivers = [
-    "modesetting"
     "nvidia"
   ];
 
 
-  ## use lspci -D -d ::03xx
-  hardware.nvidia.prime = {
+  hardware.nvidia = { 
 
-    # required. to force compile against kernel.
-    offload.enable = true;
+    modesetting.enable = true;
 
-    intelBusId  = "PCI:0@0:2:0";
-    nvidiaBusId = "PCI:1@0:0:0";
+    open = true ;
 
-    # nvidiaBusId = "PCI:1:0:0";
+    powerManagement.enable = true;    # in order to detect EDID.  see dmesg log
 
-    # create nvidia offload script
-    offload.enableOffloadCmd = true;
+    # powerManagement.finegrained = false;
+
+    nvidiaSettings = true;
+
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+    ## use lspci -D -d ::03xx
+    prime = {
+
+      # required. to force compile against kernel.
+      offload.enable = true;
+
+      # intelBusId  = "PCI:0@0:2:0";
+      # nvidiaBusId = "PCI:1@0:0:0";
+
+      intelBusId  = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+
+      # create nvidia offload script
+      offload.enableOffloadCmd = true;
+    };
   };
 
   ###########################
