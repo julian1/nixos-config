@@ -8,7 +8,10 @@ beep() {
 
   # echo "in beep()"
   # whoami
-  /run/current-system/sw/bin/pw-play  /etc/test.wav || echo 'Unable to play sound'
+  # echo $XDG_RUNTIME_DIR
+  # can probably just set env here, like this.
+  # $XDG_RUNTIME_DIR="/run/user/$(id -u me)"
+  /run/current-system/sw/bin/pw-play  /etc/test.wav || echo "Unable to play sound, $XDG_RUNTIME_DIR"
 }
 
 run() {

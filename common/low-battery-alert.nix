@@ -53,7 +53,9 @@ in
       User = "me";
 
       # Set necessary environment variables for PulseAudio/PipeWire access
-      Environment="XDG_RUNTIME_DIR=/run/user/1000";
+      # Environment="XDG_RUNTIME_DIR=/run/user/1000";
+      # echo $XDG_RUNTIME_DIR
+      Environment="XDG_RUNTIME_DIR=/run/user/1001";
 
       ExecStart = ''
         ${shell} /etc/low-battery-alert
@@ -65,6 +67,7 @@ in
 
 
 /*
+  old,
 
   # wave_file = "${pkgs.speech-dispatcher}/share/sounds/speech-dispatcher/test.wav";
   speaker-test = "${pkgs.alsa-utils}/bin/speaker-test";

@@ -6,12 +6,12 @@
 
 set -e -x
 
-cp nodes/zephyrus2.nix                          ./configuration.nix ; 
+cp nodes/zephyrus2.nix                          ./configuration.nix ;
 
 nixos-rebuild  switch;
 
 
 
-#ln -s nodes/zephyrus.nix                          ./configuration.nix ; 
-# ln -s nodes/zephyrus-hardware-configuration.nix   ./hardware-configuration.nix ; 
+#ln -s nodes/zephyrus.nix                          ./configuration.nix ;
+# ln -s nodes/zephyrus-hardware-configuration.nix   ./hardware-configuration.nix ;
 
