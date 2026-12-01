@@ -1,0 +1,49 @@
+
+# looping version. without systemd timer which is too chatty in the logs
+# whoot. from resources
+
+# May be that calling service is not cleanly set...
+
+beep() {
+
+  # echo "in beep()"
+  # whoami
+  /run/current-system/sw/bin/pw-play  /etc/test.wav || echo 'Unable to play sound'
+}
+
+run() {
+  # Note. capacity may not be 100%. eg. 97. espically if allow to run down/ then recharge.
+  # this may conflict with need to keep threshold below capacity
+  # threshold=50
+  threshold=99
+
+  capacity=$(cat /sys/class/power_supply/BAT?/capacity)
+  status=$(cat /sys/class/power_supply/BAT?/status)
+
+  # uncomment, for log progress
+  # journalctl -f -u low-battery-alert
+  echo "$(date) xxx whoami=$(whoami), status=$status, threshold=$threshold, capacity=$capacity"
+
+  # beep if below threshold and not charging
+  # status can be "Not charging"  "Charging" Discharging
+  # if [[ "$capacity" -le "$threshold"  && ! ( "$status" == "Charging" || "$status" == "Not charging" ) ]] ; then
+  if [[ "$capacity" -le "$threshold"  &&  "$status" == "Discharging"  ]] ; then
+
+    # we are discharging and below threshold capacity
+    # log this state only
+    echo "$(date) xxx whoami=$(whoami), status=$status, threshold=$threshold, capacity=$capacity"
+    echo "should beep"
+    beep
+  else
+    # echo "no beep"
+    true
+  fi
+}
+
+
+while true; do
+  run
+  sleep 60
+done
+
+

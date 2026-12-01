@@ -18,27 +18,25 @@
 
       };
 
-
-      # change file to resources
-      ppdFile = builtins.readFile "/root/nixos-config/nodes/BRHL16_2_GPL.ppd";
-
-      ### hmmm....
-      wavFile = builtins.readFile "/root/nixos-config/resources/test.wav";
-
     in
 
 
 
 {
+
+  # ok. symbolically linking /etc/configuration.nix into ./nodes.  screws up all the paths.
+  # so we kind of have to copy ./nodes/zephyrus  to the top-level configuration.nix
+
   imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+    [
+      # Include the results of the hardware scan.
+      ./nodes/zephyrus2-hardware-configuration.nix
       # /etc/nixos/hardware-configuration.nix
 
-      /root/nixos-config/common/users.nix
-      /root/nixos-config/common/dotfiles.nix
-      /root/nixos-config/common/low-battery-monitor.nix
-      /root/nixos-config/common/gitconfig-change.nix
+      ./common/users.nix
+      ./common/dotfiles.nix
+      ./common/low-battery-alert.nix
+      ./common/gitconfig-change.nix
 
       #/ROOt/nixos-config/waveforms-flake/pkgs/adept2-runtime/default.nix
 
@@ -466,7 +464,9 @@
   # driver
   services.printing.drivers = [
       # (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" ppdFile (builtins.readFile "/root/nixos-config/nodes/BRHL16_2_GPL.ppd" ))
-      (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" "${ppdFile}" )
+      # (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" "${ppdFile}" )
+
+      (pkgs.writeTextDir "share/cups/model/BRHL16_2_GPL.ppd" (builtins.readFile ./resources/BRHL16_2_GPL.ppd ))
 
   ];
 
