@@ -436,6 +436,34 @@
 
 
 
+
+  #######################
+  # 2026. .config/gtk-3.0/settings.ini
+  # seems to get ignored.
+  # for system wide
+  # environment.sessionVariables = {
+  #  GTK_OVERLAY_SCROLLING = "0";
+  #};
+  # but the following seems to work.
+  programs.firefox = {
+    enable = true;
+    preferences = {
+      "widget.gtk.overlay-scrollbars.enabled" = false;
+
+      # On a plain NixOS module setup without Home Manager,
+      "browser.toolbars.bookmarks.visibility" = "always";
+
+      # stop websites from overriding browser hotkeys?
+      # https://www.reddit.com/r/firefox/comments/1ed34fz/how_do_i_stop_websites_from_overriding_browser/
+      # FIXME. not working.  can check attribute, in about.config and unchanged.
+      "permissions.default.shortcuts" = "2";
+    };
+
+  };
+
+
+
+
   # in programs, for suid, needed to disable oom.
   # needs reboot
   programs.slock.enable = true;
