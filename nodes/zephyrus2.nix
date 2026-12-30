@@ -325,7 +325,14 @@
 
 
   # Enable touchpad support (enabled default in most desktopManager).
-  services.libinput.enable = true;
+  # services.libinput.enable = true;
+
+  services.libinput = {
+    enable = true;
+
+    #  test
+    touchpad.disableWhileTyping = true;
+  };
 
 
 
@@ -456,7 +463,8 @@
       # stop websites from overriding browser hotkeys?
       # https://www.reddit.com/r/firefox/comments/1ed34fz/how_do_i_stop_websites_from_overriding_browser/
       # FIXME. not working.  can check attribute, in about.config and unchanged.
-      "permissions.default.shortcuts" = "2";
+      # need restart. or wrong way to target. or wrong type - boolean?.
+      "permissions.default.shortcuts" = 2;
     };
 
   };
